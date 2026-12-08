@@ -1,93 +1,148 @@
 # Classroom Dashboard
 
-A self-hosted copy of the Classroom Dashboard, prepared for GitHub Pages. It includes the current dashboard interface: agenda, lesson materials, daily content/large agenda, current time, class countdown, timer, alert sounds, font-size controls, schedule navigation, and collapsible sidebar.
+A classroom display for your daily agenda, lesson links, presentations, current time, class countdown, and timer. Connect your own Google Sheet to display the right class and activities throughout the day.
 
-## Fastest setup: no terminal needed
+You do not need GitHub, a coding account, or software-development tools to use the included single-file version.
 
-1. Create a GitHub repository (for example, `classroom-dashboard`). A public repository can use GitHub Pages on GitHub Free.
-2. Extract the ZIP. Upload **the contents** of this folder to the repository's root. Keep the `docs` folder intact. Do not upload the ZIP itself or a parent folder around everything.
-3. In the repository, go to **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, choose **main**, and choose **/docs**. Save.
-4. When GitHub finishes deployment, open the website link shown in that Pages settings screen. The usual project URL is `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/`.
-5. Open **Dashboard setup**, paste your published schedule CSV URL, and choose **Save & load schedule**.
+## Choose how you want to use it
 
-The `docs` folder is a prebuilt copy, so GitHub does not need to build it for the branch-based method. Upload it including `assets`, `favicon.svg`, `sample-schedule.csv`, and `.nojekyll`.
+| Option | What you need | Best for |
+| --- | --- | --- |
+| Open a file on your computer | `Classroom_Dashboard.html` and a browser | Teachers who cannot use GitHub or install software |
+| Use a school-hosted website | A copy of the `docs` folder uploaded by your school’s IT team | Access from several devices using one web address |
+| Host on GitHub Pages | A GitHub account and repository | Teachers who want to publish their own copy online |
 
-## Automatic deployment when changing source
+All three options use the same dashboard interface. The local-file version bundles its own code and styles; it does not load those from GitHub or an external software library.
 
-The included `.github/workflows/pages.yml` builds and deploys pushes to `main`.
+## Option 1: Open the dashboard directly from your computer
 
-1. Upload all source files, including the hidden `.github` folder and `package-lock.json`.
-2. In **Settings → Pages → Build and deployment**, select **GitHub Actions** instead of Deploy from a branch.
-3. In **Actions → Deploy classroom dashboard**, choose **Run workflow**, or push a change to `main`.
-4. Open the deployment URL after the workflow succeeds.
+1. Download and extract this package.
+2. Find **Classroom_Dashboard.html** in the extracted folder.
+3. Double-click it to open it in your browser. If it opens in a text editor, right-click it and choose **Open with**, then choose your browser.
+4. Open **Dashboard setup**, paste your published schedule CSV link, and choose **Save & load schedule**. See the Google Sheets steps below.
+5. Bookmark the file or create a desktop shortcut. Keep it in the same location if you want the browser to remember its settings.
 
-Use one publishing method at a time. If your default branch has a different name, change `branches: [main]` in the workflow. Organization policies may require an administrator to enable Pages or Actions.
+Only the HTML file is needed to run this version. You can copy it to another computer without copying the source-code folders. Open the downloaded file in a browser, rather than an email attachment preview.
 
-## Connect a Google Sheet
+### Does this work without internet?
 
-Use a sheet you intend to make readable by visitors. In Google Sheets, choose **File → Share → Publish to web**, select only the schedule tab, choose **Comma-separated values (.csv)**, and copy the published link. Paste the link in Dashboard setup on each display/browser.
+The dashboard interface, clock, timer, built-in alert sounds, and sample agenda are included in the file. **Live Google Sheets schedules, Google Slides, online videos, and online music still require internet access.** The dashboard does not download those services or save a complete schedule for offline use.
 
-Publishing CSV content makes that tab accessible to anyone with its link. Keep student names, grades, private meetings, and other confidential information out of it. The GitHub package contains no live classroom schedule, Google credentials, or original hosting credentials.
+A locally opened file is also subject to the browser’s and school’s security settings. A school policy may block online content from local files. If the dashboard opens but cannot load your published schedule or embedded presentation, use a school-hosted copy or ask IT to approve access. Do not disable browser security.
 
-Each visitor can connect their own schedule. Connecting a sheet and adjusting sizes/sounds saves those settings in that browser; it does not configure every visitor's browser. The original live site’s settings and custom sounds do not transfer to the new address. No Google sign-in is needed to read a published CSV. This website reads the sheet; it does not edit it.
+### Will it remember my settings?
 
-For a quick test, use `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/sample-schedule.csv` in Dashboard setup. The sample contains a `TODAY` class covering the whole day.
+The dashboard attempts to save your schedule link and display settings in that browser. Browser handling of locally opened files varies, so persistence is not guaranteed. Moving or renaming the HTML file, using a different browser, clearing browsing data, or using a private window may mean reconnecting your sheet.
 
-### Supported CSV columns
+If persistent storage is blocked, the dashboard can still use settings for the current session. Custom audio uploads also depend on browser storage support. You may need to select them again on another computer.
 
-The minimum useful columns are `date`, `course`, `start`, `end`, and `agenda`. Other columns can be empty. Extra columns in an existing dashboard spreadsheet can remain.
+## Connect your own Google Sheet
 
-| Column | Format |
+1. Create a Google Sheet with the columns shown below. You can import **public/sample-schedule.csv** as a starting point.
+2. Add one row per class/time slot. Use dates as `YYYY-MM-DD` and times in 24-hour `HH:MM` format.
+3. Choose **File → Share → Publish to web** in Google Sheets.
+4. Select only your schedule tab, choose **Comma-separated values (.csv)**, and publish it.
+5. Copy the published CSV link. Paste it into **Dashboard setup → Published CSV link**, then select **Save & load schedule**.
+
+Use the published CSV link, not the normal spreadsheet editing link. Your school may restrict publishing; if the option is unavailable, ask IT what is permitted.
+
+**Publish classroom display information only.** A published schedule is readable by anyone with its link. Do not include student names, grades, confidential meeting details, or other private records.
+
+The dashboard reads your sheet; it does not edit it. Each browser needs its own setup. Sharing the HTML file does not share your browser settings, custom sounds, or spreadsheet editing access.
+
+### Schedule columns
+
+The minimum useful columns are `date`, `course`, `start`, `end`, and `agenda`. Other columns can be left blank. Extra columns in an existing schedule can stay.
+
+| Column | What to enter |
 | --- | --- |
-| date | `YYYY-MM-DD`, or `TODAY` for testing |
-| course | Class label |
-| start / end | 24-hour `HH:MM`, for example `07:40` / `09:00` |
-| message | Scrolling header message |
-| agenda | Items separated by ` | `; prefix an item with `>` for a subitem |
-| contentLinks | `Slideshow: https://... | Video: https://...` |
-| contentUrl | Default Daily Content URL |
-| musicUrl | Playlist URL opened by the music button |
-| countdownLabel | Countdown caption |
-| countdownDate | `YYYY-MM-DD` |
+| date | `YYYY-MM-DD`; use `TODAY` only for a reusable sample/testing row |
+| course | Class name |
+| start / end | 24-hour times, such as `07:40` and `09:00` |
+| message | Scrolling message across the top |
+| agenda | Items separated by ` | `; prefix a subitem with `>` |
+| contentLinks | Labeled lesson links: `Slideshow: https://... | Video: https://...` |
+| contentUrl | Link to display by default in Daily Content |
+| musicUrl | Playlist link for the music button |
+| countdownLabel | Caption for a special-date countdown |
+| countdownDate | Countdown date as `YYYY-MM-DD` |
 | weekType | Optional Friday rotation override: `purple`, `white`, or `no-school` |
 
-The source retains America/Chicago for schedule selection; the displayed clock/date use the device timezone. Keep classroom devices set to the same timezone. To use another region, update the two `America/Chicago` strings in `src/Dashboard.tsx` and rebuild. This preserves the original scheduling behavior.
+Example agenda: `Open your project | Complete today’s task | Save and clean up`.
 
-### Embedded content and audio
+This version selects schedule rows using **America/Chicago**. Set your display computer to the same timezone so its displayed clock matches schedule selection. Teachers in other timezones should have the source adjusted and rebuilt; see the technical section.
 
-Google Drive links are converted to preview URLs and Google Slides/YouTube links use embedded players. Sharing restrictions, organizational policy, cookies, or a provider's embedding rules may still prevent in-page playback. Use the existing Open separately control when needed. Playlist music still opens through the existing YouTube Music button.
+## Everyday controls
 
-Click once on the dashboard to enable audio. Uploaded alert sounds are stored in that browser. The five-minute and timer-completion alerts have independent selectors and Test buttons.
+- **Daily Content:** displays the main lesson link. Without one, it displays the agenda at large scale. Use **View Agenda** to bring up the agenda during a presentation.
+- **Lesson materials:** choose another linked resource to display.
+- **Previous/next controls:** preview other scheduled time slots. Choose **Now** to return to automatic selection.
+- **Sidebar:** click the small triangle or its gray gutter to collapse or reopen the left column. It also collapses automatically when the window becomes narrow.
+- **Dashboard setup:** adjust text sizes and select/test the five-minute warning and timer-completion sounds.
+- **Audio:** click the page once after opening it so your browser can enable alert sounds.
 
-## Development
+Google Drive links are converted to preview links; Slides and supported YouTube links use embedded players. Files still need appropriate sharing permissions. Your browser, school policy, or the content provider may prevent embedding even when a separate tab works. Use **Open separately** when necessary. The music button opens your playlist separately.
 
-Install Node.js 22.13 or later, then run:
+## Option 2: Ask your school to host it
+
+Give your IT team the **docs** folder and ask them to serve its contents as a static website over HTTPS. The folder already contains the built website; no Node.js installation, server-side application, database, or GitHub connection is needed to serve it.
+
+Open the address IT provides and connect your schedule through Dashboard setup. Google services and embedded resources still need to be allowed by your school.
+
+## Option 3: Publish on GitHub Pages
+
+Use this option only if GitHub is available to you.
+
+1. Create a GitHub repository, for example `classroom-dashboard`.
+2. Upload the extracted package’s contents to the repository root. Keep the **docs** folder intact; do not upload only the ZIP or place everything inside another parent folder.
+3. Open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose **main**, then choose **/docs**. Save.
+4. Wait for deployment and open the website address shown in Pages settings.
+5. Connect your published schedule CSV in Dashboard setup.
+
+The usual project address is `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/`. GitHub Free supports Pages in public repositories. Your organization may have additional restrictions.
+
+### Optional: build and publish source changes automatically
+
+The package includes `.github/workflows/pages.yml`. To use it, upload all source files, including the hidden `.github` folder and `package-lock.json`; choose **GitHub Actions** in Pages settings. Run **Deploy classroom dashboard** from the Actions tab, or push a change to `main`.
+
+Choose either branch-based publication or Actions. If your default branch is not named `main`, update the workflow accordingly.
+
+## What to share with another teacher
+
+For direct computer use, share **Classroom_Dashboard.html** and this README. For hosting or customization, share the whole package. No live classroom schedule or Google credentials are included. Teachers connect their own published sheet.
+
+Email/Calendar automations are separate from this website and are not included. Running or hosting the dashboard does not create those automations.
+
+## Technical notes for IT or anyone editing the source
+
+Teachers using the included HTML file or prebuilt site can skip this section.
+
+- `Classroom_Dashboard.html`: self-contained, direct-open version
+- `docs/`: prebuilt static website
+- `src/`: complete React/TypeScript source and styles
+- `public/sample-schedule.csv`: example schedule
+- `.github/workflows/pages.yml`: optional GitHub Pages workflow
+- `scripts/build-standalone.mjs`: creates the single-file version
+
+To develop, install Node.js 22.13 or later and run:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Build and verify:
+To rebuild and check both versions:
 
 ```sh
 npm test
 ```
 
-`npm run build` writes the deployable site to `docs`. For branch-based publishing, commit the rebuilt `docs` folder after source changes. For Actions publishing, the workflow rebuilds it automatically. You may also serve the contents of `docs` from another static HTTPS host.
+The build updates `docs/` and `Classroom_Dashboard.html`. If using branch-based Pages hosting, commit the rebuilt `docs` folder after source changes. The Actions workflow rebuilds automatically.
 
-## What is included
+To use a timezone other than America/Chicago, replace the two `America/Chicago` strings in `src/Dashboard.tsx` and rebuild. Settings for a local file and a hosted address are separate.
 
-- `docs/`: prebuilt static website for direct publishing
-- `src/`: complete React/TypeScript dashboard source and styles
-- `.github/workflows/pages.yml`: optional build and deployment workflow
-- `public/sample-schedule.csv`: blank-resource example schedule
-- `package-lock.json`: pinned dependency installation
-- `tests/`: checks for nested repository paths, older panel CSS fallbacks, and original-account data exclusion
-
-This export removes the original Sites/Cloudflare server wrapper. The dashboard page and stylesheet are retained from source commit `afbc7729af0ac0bdaf299268159eab3e863b9eaa`. No original live-site code or spreadsheet data was changed. Gmail/Calendar automations from ChatGPT are separate services and are not part of this static website.
-
-## References
+## Reference information
 
 - GitHub Pages setup: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 - GitHub Pages workflows: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+- Browser storage and local-file limitations: https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage

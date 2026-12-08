@@ -345,6 +345,19 @@ function playBuiltInSound(context: AudioContext, sound: SoundChoice) {
   }
 }
 
+// Local-file and managed browsers may deny persistent storage. Keep the
+// dashboard usable for this session when saving settings is unavailable.
+const sessionSettings = new Map<string, string>();
+function readSetting(key: string) {
+  try { return window.localStorage.getItem(key) ?? sessionSettings.get(key) ?? null; }
+  catch { return sessionSettings.get(key) ?? null; }
+}
+function writeSetting(key: string, value: string) {
+  sessionSettings.set(key, value);
+  try { window.localStorage.setItem(key, value); }
+  catch { /* The current session continues without persistent settings. */ }
+}
+
 export default function Home() {
   const [now, setNow] = useState(new Date()),
     [rows, setRows] = useState<DashboardRow[]>([demo]),
@@ -472,9 +485,9 @@ export default function Home() {
 
   useEffect(() => {
     const clockId = window.setInterval(() => setNow(new Date()), 1000);
-    const saved = window.localStorage.getItem("classroom-sheet-url"),
-      savedSizes = window.localStorage.getItem("classroom-text-sizes"),
-      savedSounds = window.localStorage.getItem("classroom-sound-settings");
+    const saved = readSetting("classroom-sheet-url"),
+      savedSizes = readSetting("classroom-text-sizes"),
+      savedSounds = readSetting("classroom-sound-settings");
     if (savedSizes) {
       try {
         setTextSizes({ ...defaultTextSizes, ...JSON.parse(savedSizes) });
@@ -518,14 +531,14 @@ export default function Home() {
   }, []);
   useEffect(() => {
     if (sizesReady)
-      window.localStorage.setItem(
+      writeSetting(
         "classroom-text-sizes",
         JSON.stringify(textSizes),
       );
   }, [textSizes, sizesReady]);
   useEffect(() => {
     if (soundsReady)
-      window.localStorage.setItem(
+      writeSetting(
         "classroom-sound-settings",
         JSON.stringify(soundSettings),
       );
@@ -629,7 +642,7 @@ export default function Home() {
       }));
       if (!parsed.length) throw new Error();
       setRows(parsed);
-      window.localStorage.setItem("classroom-sheet-url", url);
+      writeSetting("classroom-sheet-url", url);
       setStatus(
         `Schedule updated at ${new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date())}`,
       );

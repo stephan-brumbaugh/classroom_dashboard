@@ -35,3 +35,17 @@ test('release contains no original account, schedule, or hosting configuration',
   const js = (await Promise.all(files.map(f => readFile(new URL(`assets/${f}`, output), 'utf8')))).join('\n');
   assert.doesNotMatch(js, /1E_k3tYofZ8ZgYZ4z6qB0M0YDhSU3ni1eKXm8y4jKTmI|sbrumbaugh502177|appgprj_|piperschools\.us/);
 });
+
+
+test('single-file copy has bundled classic JavaScript and no external UI assets', async () => {
+  const standalone = await readFile(new URL('../Classroom_Dashboard.html', import.meta.url), 'utf8');
+  assert.match(standalone, /<div id="root"><\/div>/);
+  assert.match(standalone, /<style>/);
+  assert.match(standalone, /<script>/);
+  assert.doesNotMatch(standalone, /<script[^>]+(?:src=|type="module")/);
+  assert.doesNotMatch(standalone, /<link[^>]+rel="stylesheet"/);
+  const script = standalone.slice(standalone.indexOf('<script>') + 8, standalone.lastIndexOf('</script>'));
+  new Function(script); // Parse as a classic script, as file:// will execute it.
+  assert.doesNotMatch(script, /import\s*\(/);
+  assert.doesNotMatch(script, /process\.env/);
+});
